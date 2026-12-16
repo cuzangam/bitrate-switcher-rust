@@ -3,17 +3,11 @@ config.json
 config.json.tmp
 .env
 
-# Installed packages (npm install recreates them)
-node_modules/
+# Rust build output
+/target
 
-# Backups and archives (dd.zip contains config.json)
+# Leftovers from the old Node.js version
+node_modules/
 *.bak
 *.zip
-
-# Logs
 *.log
-npm-debug.log*
-
-# Rust build output and the built program (publish the .exe as a GitHub release instead)
-/target
-*.exe
