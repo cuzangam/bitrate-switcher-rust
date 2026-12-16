@@ -23,18 +23,33 @@ Bitrate-based OBS scene switcher with Twitch chat control, automatic Twitch toke
 
 ## Requirements
 
-- Node.js 18+
-- OBS Studio with WebSocket enabled (default port `4455`)
+- Windows (the `bsnjs.exe` program) or Node.js 18+ (the original `index.js`)
+- OBS Studio 30.2+ with WebSocket enabled (default port `4455`)
 
-Install dependencies:
+### Run the .exe (no Node.js needed)
+
+1. Download `bsnjs.exe` from the GitHub release (or build it, see below) and put it in its own folder.
+2. Run it. On first start it creates an empty `config.json` next to the `.exe`.
+3. Open `http://localhost:8099` (user `admin`, password `DefaultPassword`), go to **Settings** and fill in
+   OBS, scenes and stream servers. Change the dashboard password there too.
+4. For Twitch chat, put the chat values in `config.json` (see below) and restart `bsnjs.exe`.
+
+The dashboard pages are built into the `.exe`; the `public/` folder isn't needed next to it.
+
+### Build the .exe
+
+Install Rust from https://rustup.rs, then in this folder:
+
+```bash
+cargo build --release
+```
+
+The program is `target/release/bsnjs.exe`.
+
+### Run with Node.js
 
 ```bash
 npm install
-```
-
-Run:
-
-```bash
 node index.js
 ```
 
@@ -59,7 +74,7 @@ Optional config:
 
 ## Configuration
 
-Copy `config.example.json` to `config.json`, then edit `config.json`.
+Copy `config.example.json` to `config.json`, then edit `config.json` (`bsnjs.exe` creates it for you on first run).
 `config.json` holds your passwords and tokens, so it is kept out of git.
 
 ### OBS
@@ -348,7 +363,7 @@ If enabled:
 "auto-stop-on-raid": true
 ```
 
-The app attempts to stop stream when a raid event is detected (IRC/PubSub handling).
+The app stops the stream when your outgoing raid goes through (detected from Twitch chat notices). Cancelling the raid cancels the stop.
 
 ---
 

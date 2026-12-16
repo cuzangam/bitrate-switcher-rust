@@ -13,3 +13,7 @@ node_modules/
 # Logs
 *.log
 npm-debug.log*
+
+# Rust build output and the built program (publish the .exe as a GitHub release instead)
+/target
+*.exe

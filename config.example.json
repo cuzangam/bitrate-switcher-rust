@@ -1,11 +1,15 @@
 {
   "user": {
     "name": "admin",
-    "password": "CHANGE_ME"
+    "password": "DefaultPassword"
+  },
+  "web": {
+    "port": 8099,
+    "host": "0.0.0.0"
   },
   "OBS": {
     "addr": "127.0.0.1",
-    "password": "YOUR_OBS_WEBSOCKET_PASSWORD",
+    "password": "",
     "port": 4455,
     "record-when-streaming": false
   },
@@ -13,15 +17,15 @@
     "ingest": {
       "switcher": {
         "enabled": true,
-        "name": "Main Switcher",
+        "name": "",
         "log-bitrate-in-console": false,
         "only-switch-when-streaming": false,
         "lock-last-selected-main-ingest": true,
         "auto-stop-on-raid": false,
         "scenes": {
-          "normal": "LIVE",
-          "low": "LOW",
-          "brb": "BRB"
+          "normal": "",
+          "low": "",
+          "brb": ""
         },
         "trigger": {
           "msTriggerCheck": 1000,
@@ -29,29 +33,17 @@
           "offline": 250,
           "highRtt": 250
         },
-        "streamServers": [
-          {
-            "name": "main",
-            "streamServer": {
-              "type": "streamertools",
-              "statsUrl": "http://127.0.0.1:9998/metrics",
-              "publisher": "live/stream"
-            },
-            "scene": "LIVE",
-            "prio": 1,
-            "enabled": true
-          }
-        ]
+        "streamServers": []
       }
     }
   },
   "chat": {
-    "access-token": "YOUR_ACCESS_TOKEN",
-    "refresh-token": "YOUR_REFRESH_TOKEN",
-    "client-id": "YOUR_CLIENT_ID",
-    "client-secret": "YOUR_CLIENT_SECRET",
-    "bot-username": "your_bot",
-    "channel": "your_channel",
-    "prefix": "#"
+    "access-token": "",
+    "refresh-token": "",
+    "client-id": "",
+    "client-secret": "",
+    "bot-username": "",
+    "channel": "",
+    "prefix": "!"
   }
 }

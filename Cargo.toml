@@ -1,0 +1,29 @@
+[package]
+name = "bsnjs"
+version = "1.0.0"
+edition = "2021"
+description = "Bitrate-based OBS scene switcher with Twitch chat control"
+license = "ISC"
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+chrono = "0.4"
+enable-ansi-support = "0.2"
+futures-util = "0.3"
+obws = { version = "0.15", features = ["events"] }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+roxmltree = "0.20"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
