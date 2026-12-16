@@ -1,0 +1,15 @@
+# Secrets: your real settings, passwords and Twitch tokens. Use config.example.json.
+config.json
+config.json.tmp
+.env
+
+# Installed packages (npm install recreates them)
+node_modules/
+
+# Backups and archives (dd.zip contains config.json)
+*.bak
+*.zip
+
+# Logs
+*.log
+npm-debug.log*

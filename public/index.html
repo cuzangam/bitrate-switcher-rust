@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BSNJS Live</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%234ade80'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page" id="page">
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Live</h1>
+          <p class="sub" id="subtitle">Connecting…</p>
+        </div>
+        <div class="actions">
+          <span class="pill is-connecting" id="pill-chat" title="Twitch chat"><i class="dot"></i>Chat</span>
+          <span class="pill is-connecting" id="pill-obs" title="OBS WebSocket"><i class="dot"></i>OBS</span>
+          <a class="btn" href="/settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </a>
+          <button class="btn btn-go" id="stream-btn" disabled>Start stream</button>
+        </div>
+      </header>
+
+      <div class="conn-banner">Lost connection to BSNJS. Reconnecting…</div>
+
+      <section class="top-grid">
+        <div class="card onair" id="onair">
+          <div class="row-between">
+            <span class="live-badge" id="live-badge"><i class="dot"></i><span>OFFLINE</span></span>
+            <span class="timer mono is-idle" id="timer">0:00:00</span>
+          </div>
+          <div class="label">On air</div>
+          <div class="onair-scene" id="onair-scene">—</div>
+
+          <div class="autoswitch">
+            <div>
+              <div class="as-title">Auto switch</div>
+              <div class="as-sub" id="as-sub">&nbsp;</div>
+            </div>
+            <button class="switch" id="as-toggle" role="switch" aria-checked="false" aria-label="Auto switch"><span></span></button>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-head">
+            <div class="metric">
+              <div class="label">Bitrate</div>
+              <div class="big"><span id="big-kbps">—</span><span class="unit">kbps</span></div>
+            </div>
+            <div class="metric">
+              <div class="label">RTT</div>
+              <div class="mid"><span id="big-rtt">—</span><span class="unit">ms</span></div>
+            </div>
+            <div class="legend">
+              <span><i class="dash low"></i><span id="lg-low">Low</span></span>
+              <span><i class="dash off"></i><span id="lg-off">Offline</span></span>
+              <span>Last 60 s</span>
+            </div>
+          </div>
+          <div class="chart" id="chart"></div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div>
+          <div class="section-head">
+            <h2>Stream servers</h2>
+            <span class="hint">P1 is the main ingest</span>
+          </div>
+          <div class="stack" id="servers"></div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2>Scenes</h2>
+            <span class="hint">Tap to switch</span>
+          </div>
+          <div class="scene-grid" id="scenes"></div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2>Activity</h2>
+          </div>
+          <div class="card activity" id="activity"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span id="foot-left"></span>
+      <span id="foot-right"></span>
+    </footer>
+  </div>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <div class="dlg-body">
+        <h3 id="confirm-title"></h3>
+        <p id="confirm-text"></p>
+      </div>
+      <div class="dlg-actions">
+        <button class="btn" value="cancel" autofocus>Cancel</button>
+        <button class="btn" value="ok" id="confirm-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/common.js"></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>

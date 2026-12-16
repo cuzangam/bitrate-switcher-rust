@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BSNJS Settings</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%234ade80'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/settings.css">
+</head>
+<body>
+  <div class="page settings-page">
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <a class="back" href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            Live
+          </a>
+          <h1>Settings</h1>
+          <p class="sub">Changes are saved to config.json</p>
+        </div>
+      </header>
+
+      <div id="form" class="settings-grid" hidden>
+        <section class="card set-card">
+          <h2>Switcher</h2>
+          <div class="fields">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" data-path="switcher.name" placeholder="Main Switcher">
+            </label>
+          </div>
+          <div class="toggles">
+            <div class="toggle-row">
+              <div><b>Auto switch</b><small>Switch scenes based on the feed</small></div>
+              <button class="switch" type="button" role="switch" data-path="switcher.enabled" aria-label="Auto switch"><span></span></button>
+            </div>
+            <div class="toggle-row">
+              <div><b>Only switch while streaming</b><small>Ignore the feed while OBS is offline</small></div>
+              <button class="switch" type="button" role="switch" data-path="switcher.only-switch-when-streaming" aria-label="Only switch while streaming"><span></span></button>
+            </div>
+            <div class="toggle-row">
+              <div><b>Lock last selected main ingest</b><small>Stay on the current ingest instead of jumping back to P1 when it returns</small></div>
+              <button class="switch" type="button" role="switch" data-path="switcher.lock-last-selected-main-ingest" aria-label="Lock last selected main ingest"><span></span></button>
+            </div>
+            <div class="toggle-row">
+              <div><b>Stop stream after raid</b><small>Stop OBS when an outgoing raid completes</small></div>
+              <button class="switch" type="button" role="switch" data-path="switcher.auto-stop-on-raid" aria-label="Stop stream after raid"><span></span></button>
+            </div>
+            <div class="toggle-row">
+              <div><b>Log bitrate in console</b><small>Print every bitrate reading</small></div>
+              <button class="switch" type="button" role="switch" data-path="switcher.log-bitrate-in-console" aria-label="Log bitrate in console"><span></span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card set-card">
+          <h2>Thresholds</h2>
+          <div class="fields two">
+            <label class="field">
+              <span>LOW below</span>
+              <div class="suffix"><input type="number" min="0" step="50" inputmode="numeric" data-path="switcher.trigger.low" data-type="number"><em>kbps</em></div>
+            </label>
+            <label class="field">
+              <span>BRB below</span>
+              <div class="suffix"><input type="number" min="0" step="50" inputmode="numeric" data-path="switcher.trigger.offline" data-type="number"><em>kbps</em></div>
+            </label>
+            <label class="field">
+              <span>LOW when RTT over</span>
+              <div class="suffix"><input type="number" min="0" step="10" inputmode="numeric" data-path="switcher.trigger.highRtt" data-type="number"><em>ms</em></div>
+              <small>Nimble only</small>
+            </label>
+            <label class="field">
+              <span>Check every</span>
+              <div class="suffix"><input type="number" min="250" step="250" inputmode="numeric" data-path="switcher.trigger.msTriggerCheck" data-type="number"><em>ms</em></div>
+            </label>
+          </div>
+
+          <h2 class="sub-h">Scenes</h2>
+          <div class="fields">
+            <label class="field">
+              <span>Live scene</span>
+              <input type="text" list="obs-scenes" data-path="switcher.scenes.normal">
+            </label>
+            <label class="field">
+              <span>Low bitrate scene</span>
+              <input type="text" list="obs-scenes" data-path="switcher.scenes.low">
+              <small>Add each server's scene as a source in this scene; BSNJS shows only the active one.</small>
+            </label>
+            <label class="field">
+              <span>BRB scene</span>
+              <input type="text" list="obs-scenes" data-path="switcher.scenes.brb">
+            </label>
+          </div>
+        </section>
+
+        <section class="card set-card span-2">
+          <div class="card-head">
+            <div>
+              <h2>Stream servers</h2>
+              <p class="muted">The order is the priority. The first server is the main ingest.</p>
+            </div>
+            <button class="btn" type="button" id="add-server">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add server
+            </button>
+          </div>
+          <div id="server-list" class="server-list"></div>
+        </section>
+
+        <section class="card set-card">
+          <h2>OBS connection</h2>
+          <div class="fields two">
+            <label class="field">
+              <span>Address</span>
+              <input type="text" data-path="OBS.addr" placeholder="localhost" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Port</span>
+              <input type="number" min="1" max="65535" data-path="OBS.port" data-type="number">
+            </label>
+            <label class="field span-all">
+              <span>WebSocket password</span>
+              <input type="password" data-path="OBS.password" id="obs-password" autocomplete="new-password">
+            </label>
+          </div>
+          <div class="toggles">
+            <div class="toggle-row">
+              <div><b>Record while streaming</b><small>Start and stop recording with the stream</small></div>
+              <button class="switch" type="button" role="switch" data-path="OBS.record-when-streaming" aria-label="Record while streaming"><span></span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card set-card">
+          <h2>Twitch chat</h2>
+          <div class="fields two">
+            <label class="field">
+              <span>Command prefix</span>
+              <input type="text" maxlength="5" data-path="chat.prefix">
+              <small id="prefix-hint"></small>
+            </label>
+            <label class="field">
+              <span>Channel</span>
+              <input type="text" id="chat-channel" disabled>
+              <small>Change in config.json</small>
+            </label>
+          </div>
+
+          <h2 class="sub-h">Dashboard login</h2>
+          <div class="fields two">
+            <label class="field">
+              <span>Username</span>
+              <input type="text" data-path="user.name" autocomplete="username">
+            </label>
+            <label class="field">
+              <span>New password</span>
+              <input type="password" data-path="user.password" placeholder="Unchanged" autocomplete="new-password">
+            </label>
+            <label class="field">
+              <span>Dashboard port</span>
+              <input type="number" min="1" max="65535" data-path="web.port" data-type="number">
+              <small>Applies after restart</small>
+            </label>
+            <label class="field">
+              <span>Listen address</span>
+              <input type="text" data-path="web.host" placeholder="0.0.0.0">
+              <small>Applies after restart</small>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <div id="loading" class="empty-note">Loading settings…</div>
+    </main>
+  </div>
+
+  <div class="savebar" id="savebar" hidden>
+    <span id="save-status">Unsaved changes</span>
+    <div class="savebar-actions">
+      <button class="btn" type="button" id="discard">Discard</button>
+      <button class="btn btn-primary" type="button" id="save">Save changes</button>
+    </div>
+  </div>
+
+  <datalist id="obs-scenes"></datalist>
+
+  <template id="server-template">
+    <div class="srv-edit card">
+      <div class="srv-edit-head">
+        <span class="prio" data-f="prio"></span>
+        <input class="srv-title" type="text" data-k="name" placeholder="Server name" aria-label="Server name">
+        <div class="srv-edit-tools">
+          <button class="switch" type="button" role="switch" data-k="enabled" aria-label="Enabled" title="Enabled"><span></span></button>
+          <button class="icon-btn" type="button" data-act="up" aria-label="Move up" title="Move up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+          <button class="icon-btn" type="button" data-act="down" aria-label="Move down" title="Move down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="icon-btn danger" type="button" data-act="remove" aria-label="Remove server" title="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
+        </div>
+      </div>
+      <div class="fields three" data-f="fields"></div>
+    </div>
+  </template>
+
+  <script src="/common.js"></script>
+  <script src="/settings.js"></script>
+</body>
+</html>
