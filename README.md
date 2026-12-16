@@ -1,3 +1,5 @@
+# public release soon
+
 # BSNJS
 
 Bitrate-based OBS scene switcher with Twitch chat control, automatic Twitch token refresh, and optional raid auto-stop.
