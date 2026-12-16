@@ -1,5 +1,5 @@
 (function () {
-  const { api, toast, escapeHtml, formatKbps, formatDuration, formatClock, typeLabel } = window.BSNJS;
+  const { api, toast, escapeHtml, formatKbps, formatDuration, formatClock, typeLabel } = window.BSR;
 
   const WINDOW_MS = 60 * 1000;
   const $ = (id) => document.getElementById(id);

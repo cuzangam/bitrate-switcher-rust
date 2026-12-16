@@ -28,13 +28,13 @@ Bitrate-based OBS scene switcher with Twitch chat control, automatic Twitch toke
 
 ## Install
 
-1. Download `bsnjs.exe` (from this repo or the latest release) and put it in its own folder.
+1. Download `bsr.exe` (from this repo or the latest release) and put it in its own folder.
 2. Run it. On first start it creates an empty `config.json` next to the `.exe`.
 3. Open `http://localhost:8099` (user `admin`, password `DefaultPassword`), go to **Settings** and fill in
    OBS, scenes and stream servers. Change the dashboard password there too.
-4. For Twitch chat, put the chat values in `config.json` (see below) and restart `bsnjs.exe`.
+4. For Twitch chat, put the chat values in `config.json` (see below) and restart `bsr.exe`.
 
-The dashboard pages (`public/`) are built into the `.exe`, so only `bsnjs.exe` and `config.json` are needed.
+The dashboard pages (`public/`) are built into the `.exe`, so only `bsr.exe` and `config.json` are needed.
 
 ## Build from source
 
@@ -44,13 +44,13 @@ Install Rust from https://rustup.rs, then in this folder:
 cargo build --release
 ```
 
-The program is `target/release/bsnjs.exe`.
+The program is `target/release/bsr.exe`.
 
 ---
 
 ## Web dashboard
 
-BSNJS serves a live dashboard at `http://localhost:8099` (log in with `user.name` / `user.password` from `config.json`).
+BSR serves a live dashboard at `http://localhost:8099` (log in with `user.name` / `user.password` from `config.json`).
 
 - Live bitrate/RTT graph, on-air scene, stream timer and activity log
 - **Make main** on a stream server sets it to priority 1 (rewrites `prio` in `config.json`) and switches to it
@@ -67,7 +67,7 @@ Optional config:
 
 ## Configuration
 
-`bsnjs.exe` creates `config.json` on first run (same as `config.example.json`). Edit it, or use the dashboard **Settings** page.
+`bsr.exe` creates `config.json` on first run (same as `config.example.json`). Edit it, or use the dashboard **Settings** page.
 `config.json` holds your passwords and tokens, so it is kept out of git.
 
 ### OBS
@@ -291,8 +291,8 @@ How bitrate is read:
 No Cloudflare API token/account environment variables are required for this mode.
 
 Optional built-in CloudflareStat API route:
-- Enable with `BSNJS_ENABLE_CLOUDFLARE_API=true`
-- Port via `BSNJS_API_PORT` (default `8099`)
+- Enable with `BSR_ENABLE_CLOUDFLARE_API=true`
+- Port via `BSR_API_PORT` (default `8099`)
 - Route: `GET /api/v1/cloudflarestat?uid=<uid>`
 
 ### 7) MediaMTX

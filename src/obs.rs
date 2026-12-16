@@ -226,7 +226,7 @@ async fn on_stream_state(app: &Arc<App>, active: bool, state: OutputState) {
     }
     .await;
     if let Err(e) = res {
-        println!("[BSNJS] Record state error: {e}");
+        println!("[BSR] Record state error: {e}");
     }
 }
 

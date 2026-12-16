@@ -1,5 +1,5 @@
 [package]
-name = "bsnjs"
+name = "bsr"
 version = "1.0.0"
 edition = "2021"
 description = "Bitrate-based OBS scene switcher with Twitch chat control"

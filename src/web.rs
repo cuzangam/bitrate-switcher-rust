@@ -453,7 +453,7 @@ fn apply_settings(app: &Arc<App>, body: &Value) -> Result<Vec<String>, String> {
         }
     }
     if web_key(&draft) != prev_web {
-        notes.push("Restart BSNJS to move the dashboard to the new address/port.".into());
+        notes.push("Restart BSR to move the dashboard to the new address/port.".into());
     }
 
     app.add_activity("Settings updated", "From dashboard");
@@ -544,7 +544,7 @@ async fn require_auth(State(app): State<Arc<App>>, req: Request, next: Next) -> 
     }
     let mut res = (StatusCode::UNAUTHORIZED, "Authentication required").into_response();
     res.headers_mut()
-        .insert(header::WWW_AUTHENTICATE, HeaderValue::from_static("Basic realm=\"BSNJS\", charset=\"UTF-8\""));
+        .insert(header::WWW_AUTHENTICATE, HeaderValue::from_static("Basic realm=\"BSR\", charset=\"UTF-8\""));
     res
 }
 
@@ -554,7 +554,7 @@ async fn require_write_header(req: Request, next: Next) -> Response {
     let path = req.uri().path();
     let is_api = path == "/api" || path.starts_with("/api/");
     if is_api && req.method() != Method::GET && req.method() != Method::HEAD {
-        let ok = req.headers().get("x-bsnjs").and_then(|h| h.to_str().ok()) == Some("1");
+        let ok = req.headers().get("x-bsr").and_then(|h| h.to_str().ok()) == Some("1");
         if !ok {
             return api_error(StatusCode::FORBIDDEN, "Missing request header");
         }
@@ -763,7 +763,7 @@ async fn post_main_ingest(State(app): State<Arc<App>>, body: Bytes) -> ApiResult
     let body = parse_body(&body)?;
     let name = set_main_ingest(&app, body.get("serverId")).map_err(|e| api_error(StatusCode::BAD_REQUEST, e))?;
     app.add_activity(format!("Main ingest → {name}"), "From dashboard");
-    println!("[BSNJS] Main ingest set to {name} from dashboard");
+    println!("[BSR] Main ingest set to {name} from dashboard");
     app.kick_switcher();
     Ok(ok())
 }

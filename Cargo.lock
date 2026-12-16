@@ -130,7 +130,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "bsnjs"
+name = "bsr"
 version = "1.0.0"
 dependencies = [
  "anyhow",

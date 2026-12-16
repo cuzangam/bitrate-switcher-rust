@@ -1,5 +1,5 @@
 (function () {
-  const { api, toast, escapeHtml, typeLabel } = window.BSNJS;
+  const { api, toast, escapeHtml, typeLabel } = window.BSR;
   const $ = (id) => document.getElementById(id);
 
   // Fields shown for each stream server type: [path inside streamServer, label, placeholder, input type]

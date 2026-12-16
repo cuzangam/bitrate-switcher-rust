@@ -36,21 +36,21 @@ pub fn bold(s: impl std::fmt::Display) -> String {
     format!("\x1b[1m{s}\x1b[22m")
 }
 pub fn separator() {
-    println!("\x1b[100;30m[BSNJS] ------------------------------\x1b[0m");
+    println!("\x1b[100;30m[BSR] ------------------------------\x1b[0m");
 }
 
-/// `[BSNJS] <time> | <msg>`
+/// `[BSR] <time> | <msg>`
 #[macro_export]
 macro_rules! log {
     ($($arg:tt)*) => {
-        println!("[BSNJS] {} | {}", $crate::app::ts(), format!($($arg)*))
+        println!("[BSR] {} | {}", $crate::app::ts(), format!($($arg)*))
     };
 }
 /// Same as `log!` but the whole line in one colour.
 #[macro_export]
 macro_rules! logc {
     ($color:ident, $($arg:tt)*) => {
-        println!("{}", $crate::app::$color(&format!("[BSNJS] {} | {}", $crate::app::ts(), format!($($arg)*))))
+        println!("{}", $crate::app::$color(&format!("[BSR] {} | {}", $crate::app::ts(), format!($($arg)*))))
     };
 }
 
@@ -537,7 +537,7 @@ impl App {
                 .danger_accept_invalid_certs(true)
                 .redirect(reqwest::redirect::Policy::limited(5))
                 .timeout(std::time::Duration::from_secs(8))
-                .user_agent("BSNJS/1.0")
+                .user_agent("BSR/1.0")
                 .build()
                 .expect("http client"),
             http: reqwest::Client::builder()

@@ -1,11 +1,11 @@
-// Shared helpers for the BSNJS dashboard pages.
+// Shared helpers for the BSR dashboard pages.
 (function () {
   async function api(method, url, body) {
     const res = await fetch(url, {
       method,
       headers: {
         'Content-Type': 'application/json',
-        'X-BSNJS': '1'
+        'X-BSR': '1'
       },
       credentials: 'same-origin',
       body: body === undefined ? undefined : JSON.stringify(body)
@@ -78,5 +78,5 @@
     return TYPE_LABELS[String(type || '').toLowerCase()] || String(type || 'Unknown');
   }
 
-  window.BSNJS = { api, toast, escapeHtml, formatKbps, formatDuration, formatClock, typeLabel };
+  window.BSR = { api, toast, escapeHtml, formatKbps, formatDuration, formatClock, typeLabel };
 })();

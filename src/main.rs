@@ -1,4 +1,4 @@
-//! BSNJS: bitrate-based OBS scene switcher with a web dashboard and Twitch chat control.
+//! BSR: bitrate-based OBS scene switcher with a web dashboard and Twitch chat control.
 
 mod app;
 mod chat;
@@ -57,8 +57,8 @@ async fn main() {
     };
 
     let cloudflare_api =
-        std::env::var("BSNJS_ENABLE_CLOUDFLARE_API").map(|v| v.to_lowercase() == "true").unwrap_or(false);
-    let api_port = std::env::var("BSNJS_API_PORT").ok().and_then(|v| v.trim().parse::<u16>().ok()).unwrap_or(8099);
+        std::env::var("BSR_ENABLE_CLOUDFLARE_API").map(|v| v.to_lowercase() == "true").unwrap_or(false);
+    let api_port = std::env::var("BSR_API_PORT").ok().and_then(|v| v.trim().parse::<u16>().ok()).unwrap_or(8099);
 
     let app = app::App::new(path, config.clone(), api_port, cloudflare_api);
 
